@@ -24,31 +24,68 @@ def flames_game(name1, name2):
             flames = right + left
         else:
             flames.pop()
+
     return flames[0]
 
 
 def calculate():
     name1 = entry1.get()
     name2 = entry2.get()
-    result = flames_game(name1, name2)
-    result_label.config(text="Relationship: " + result)
 
+    if name1.strip() == "" or name2.strip() == "":
+        result_label.config(text="Please enter both names!")
+        return
+
+    result = flames_game(name1, name2)
+    result_label.config(text=f"Relationship: {result}")
+
+
+def reset():
+    entry1.delete(0, tk.END)
+    entry2.delete(0, tk.END)
+    result_label.config(text="")
+
+
+# -------- GUI --------
 
 root = tk.Tk()
-root.title("FLAMES GAME")
-root.geometry("1080x720")
+root.title("FLAMES GAME 🔥")
 
+# Auto adjust window size relative to screen
+screen_width = root.winfo_screenwidth()
+screen_height = root.winfo_screenheight()
+
+window_width = int(screen_width * 0.35)
+window_height = int(screen_height * 0.35)
+
+x_position = (screen_width // 2) - (window_width // 2)
+y_position = (screen_height // 2) - (window_height // 2)
+
+root.geometry(f"{window_width}x{window_height}+{x_position}+{y_position}")
+root.resizable(False, False)
+
+# Title
+tk.Label(root, text="FLAMES Game ❤️", font=("Arial", 22, "bold")).pack(pady=20)
+
+# Name inputs
 tk.Label(root, text="Enter Your Name").pack(pady=5)
-entry1 = tk.Entry(root)
+entry1 = tk.Entry(root, width=30, font=("Arial", 12))
 entry1.pack()
 
-tk.Label(root, text="Enter Your Partner's Name").pack(pady=5)
-entry2 = tk.Entry(root)
+tk.Label(root, text="Enter Partner's Name").pack(pady=5)
+entry2 = tk.Entry(root, width=30, font=("Arial", 12))
 entry2.pack()
 
-tk.Button(root, text="Check Relationship ❤️", command=calculate).pack(pady=20)
+# Buttons
+tk.Button(root, text="Check Relationship 🔥",
+          command=calculate, width=20).pack(pady=15)
 
-result_label = tk.Label(root, text="", font=("Arial", 14))
-result_label.pack()
+tk.Button(root, text="Reset", command=reset, width=20).pack()
 
-root.mainloop()
+# Result
+result_label = tk.Label(root, text="", font=("Arial", 16, "bold"), fg="blue")
+result_label.pack(pady=20)
+
+
+if __name__ == "__main__":
+    root.mainloop()
