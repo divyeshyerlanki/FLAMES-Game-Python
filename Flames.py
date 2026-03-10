@@ -1,6 +1,8 @@
 import tkinter as tk
 
 
+# -------- FLAMES LOGIC --------
+
 def flames_game(name1, name2):
     name1 = name1.replace(" ", "").lower()
     name2 = name2.replace(" ", "").lower()
@@ -15,29 +17,43 @@ def flames_game(name1, name2):
     flames = ["Friends", "Lovers", "Affection",
               "Marriage", "Enemies", "Siblings"]
 
-    while len(flames) > 1:
-        split_index = (count % len(flames)) - 1
+    index = 0
 
-        if split_index >= 0:
-            right = flames[split_index + 1:]
-            left = flames[:split_index]
-            flames = right + left
-        else:
-            flames.pop()
+    while len(flames) > 1:
+        index = (index + count - 1) % len(flames)
+        flames.pop(index)
 
     return flames[0]
 
 
-def calculate():
+# -------- RESULT EMOJIS --------
+
+emoji_map = {
+    "Friends": "🤝",
+    "Lovers": "❤️",
+    "Affection": "😊",
+    "Marriage": "💍",
+    "Enemies": "😡",
+    "Siblings": "👫"
+}
+
+
+# -------- BUTTON FUNCTIONS --------
+
+def calculate(event=None):
     name1 = entry1.get()
     name2 = entry2.get()
 
     if name1.strip() == "" or name2.strip() == "":
-        result_label.config(text="Please enter both names!")
+        result_label.config(text="⚠️ Enter both names bro")
         return
 
     result = flames_game(name1, name2)
-    result_label.config(text=f"Relationship: {result}")
+    emoji = emoji_map[result]
+
+    result_label.config(
+        text=f"{emoji} Relationship: {result} {emoji}"
+    )
 
 
 def reset():
@@ -50,42 +66,98 @@ def reset():
 
 root = tk.Tk()
 root.title("FLAMES GAME 🔥")
+root.configure(bg="#1e1e2f")
 
-# Auto adjust window size relative to screen
+# Screen size
 screen_width = root.winfo_screenwidth()
 screen_height = root.winfo_screenheight()
 
 window_width = int(screen_width * 0.35)
-window_height = int(screen_height * 0.35)
+window_height = int(screen_height * 0.45)
 
-x_position = (screen_width // 2) - (window_width // 2)
-y_position = (screen_height // 2) - (window_height // 2)
+x = (screen_width // 2) - (window_width // 2)
+y = (screen_height // 2) - (window_height // 2)
 
-root.geometry(f"{window_width}x{window_height}+{x_position}+{y_position}")
+root.geometry(f"{window_width}x{window_height}+{x}+{y}")
 root.resizable(False, False)
 
-# Title
-tk.Label(root, text="FLAMES Game ❤️", font=("Arial", 22, "bold")).pack(pady=20)
 
-# Name inputs
-tk.Label(root, text="Enter Your Name").pack(pady=5)
-entry1 = tk.Entry(root, width=30, font=("Arial", 12))
-entry1.pack()
+# -------- TITLE --------
 
-tk.Label(root, text="Enter Partner's Name").pack(pady=5)
-entry2 = tk.Entry(root, width=30, font=("Arial", 12))
-entry2.pack()
+title = tk.Label(
+    root,
+    text="🔥 FLAMES Game 🔥",
+    font=("Arial", 26, "bold"),
+    fg="white",
+    bg="#1e1e2f"
+)
 
-# Buttons
-tk.Button(root, text="Check Relationship 🔥",
-          command=calculate, width=20).pack(pady=15)
-
-tk.Button(root, text="Reset", command=reset, width=20).pack()
-
-# Result
-result_label = tk.Label(root, text="", font=("Arial", 16, "bold"), fg="blue")
-result_label.pack(pady=20)
+title.grid(row=0, column=0, columnspan=2, pady=25)
 
 
-if __name__ == "__main__":
-    root.mainloop()
+# -------- NAME INPUT --------
+
+tk.Label(root,
+         text="Your Name",
+         font=("Arial", 12),
+         fg="white",
+         bg="#1e1e2f").grid(row=1, column=0, pady=10)
+
+entry1 = tk.Entry(root, font=("Arial", 13), width=20)
+entry1.grid(row=1, column=1)
+
+tk.Label(root,
+         text="Partner Name",
+         font=("Arial", 12),
+         fg="white",
+         bg="#1e1e2f").grid(row=2, column=0, pady=10)
+
+entry2 = tk.Entry(root, font=("Arial", 13), width=20)
+entry2.grid(row=2, column=1)
+
+
+# -------- BUTTONS --------
+
+check_btn = tk.Button(
+    root,
+    text="Check Relationship 🔥",
+    command=calculate,
+    font=("Arial", 12, "bold"),
+    bg="#ff4d6d",
+    fg="white",
+    width=20
+)
+
+check_btn.grid(row=3, column=0, columnspan=2, pady=20)
+
+
+reset_btn = tk.Button(
+    root,
+    text="Reset",
+    command=reset,
+    font=("Arial", 11),
+    width=20
+)
+
+reset_btn.grid(row=4, column=0, columnspan=2)
+
+
+# -------- RESULT --------
+
+result_label = tk.Label(
+    root,
+    text="",
+    font=("Arial", 18, "bold"),
+    fg="#00e5ff",
+    bg="#1e1e2f"
+)
+
+result_label.grid(row=5, column=0, columnspan=2, pady=25)
+
+
+# -------- ENTER KEY SUPPORT --------
+
+root.bind("<Return>", calculate)
+
+
+root.mainloop()
